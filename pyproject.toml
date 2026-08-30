@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "word2epub"
+version = "1.0.0"
+description = "CLI tool to convert and merge multiple Microsoft Word (.docx) documents into an EPUB with automatic Title and Table of Contents generation."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+    { name = "Word2EPUB Team" }
+]
+dependencies = [
+    "python-docx>=1.1.0",
+    "mammoth>=1.8.0",
+    "lxml>=4.9.0",
+]
+
+[project.scripts]
+word2epub = "word2epub.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["word2epub*"]
